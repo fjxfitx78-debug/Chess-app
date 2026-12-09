@@ -1,19 +1,27 @@
 # ASHLOK Chess Lab
 
-A local-first chess analysis and training workspace with a responsive board, PGN/FEN support, a FastAPI engine service, a hybrid UCI orchestration layer, a local game library, and a journal importer.
+Local-first chess analysis and training app project. The current repository contains this project bootstrap only; the full application source has **not** been committed to this repository yet.
 
-## Source bundle
+## Planned application
 
-The complete project source is packaged at [`releases/ashlok-chess-lab-source.zip`](releases/ashlok-chess-lab-source.zip). Download and extract that archive to obtain the full folder structure, setup instructions, tests, and licence notices.
+- Responsive, touch-friendly analysis board with legal move interaction
+- PGN/FEN import and export
+- Local game library and chess training journal
+- Legacy journal migration for `chessTrainingJournal_v1` that preserves the original browser data
+- FastAPI service with SQLite persistence
+- Hybrid UCI engine orchestrator: parallel candidate generation from configured engines, candidate pooling, then Stockfish reference re-scoring
+- PWA shell for Android-friendly installation
 
-## Important engine note
+## Engine status and provenance
 
-The empty target repository and supplied project brief did not contain the original `HybridOrchestrator` source file. The bundle therefore includes a clearly documented compatibility implementation based on the described candidate-pooling and Stockfish-reference re-scoring design. It is not represented as the missing original implementation. The Stockfish, Sunfish, and optional neural engines run as separately configured UCI processes; no engine source is copied into this repository.
+The supplied project brief described a `HybridOrchestrator` design but did not include the original source implementation. The application bundle contains a compatibility implementation following that documented design; it is **not** claimed to be the original missing source. Stockfish and Sunfish must be installed separately as UCI engines. The neural adapter is optional and requires a UCI-compatible wrapper.
 
-## Status
+## Delivery status
 
-JavaScript syntax and Python compilation checks passed in the build environment. Dependency-backed unit tests and the production Vite build remain to be run in an environment with package registry access. See `INVENTORY.md`, `ARCHITECTURE.md`, `LICENSES.md`, and `docs/ENGINE_CONTRACT.md` in the archive.
+A source archive was generated and checked locally, but the GitHub connector could not transfer the binary archive reliably. The malformed upload was removed. Do not assume the app source is present in this repository until the archive contents have been committed as normal source files.
 
-## License
+The build environment passed JavaScript syntax and Python compilation checks. Dependency installation, the production frontend build, and dependency-backed tests still need to be run in an environment with package-registry access.
 
-GPL-3.0-or-later. Third-party engine licences and attribution notes are recorded in `LICENSES.md` in the source archive.
+## Licensing
+
+The source bundle is marked GPL-3.0-or-later. Review `LICENSES.md` before redistributing any engine integration or third-party components.
