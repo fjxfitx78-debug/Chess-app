@@ -37,7 +37,15 @@ class _StudioHomeState extends State<StudioHome> {
   GameData _gameData() {
     final legal = <Square, Set<Square>>{};
     for (final entry in position.legalMoves.entries) {
-      if (entry.value.squares.isNotEmpty) legal[entry.key] = entry.value.squares.toSet();
+      final destinations = entry.value.squares.toSet();
+      if (destinations.isEmpty) continue;
+      if (entry.key == position.board.kingOf(position.turn) && entry.key.value % 8 == 4) {
+        if (destinations.contains(Square.a1)) destinations.add(Square.c1);
+        if (destinations.contains(Square.h1)) destinations.add(Square.g1);
+        if (destinations.contains(Square.a8)) destinations.add(Square.c8);
+        if (destinations.contains(Square.h8)) destinations.add(Square.g8);
+      }
+      legal[entry.key] = destinations;
     }
     return GameData(
       fen: position.fen,
